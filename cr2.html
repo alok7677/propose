@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You 💖</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:'Arial',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;
+            position:relative;
+        }
+        .hearts-float{position:fixed;width:100%;height:100%;pointer-events:none;z-index:1;}
+        .heart-float{
+            position:absolute;font-size:25px;animation:floatUp 6s infinite linear;
+        }
+        @keyframes floatUp{
+            0%{transform:translateY(100vh) rotate(0deg);opacity:1;}
+            100%{transform:translateY(-100px) rotate(720deg);opacity:0;}
+        }
+        .container{
+            background:rgba(255,255,255,0.95);padding:70px 50px;border-radius:30px;
+            box-shadow:0 30px 60px rgba(0,0,0,0.2);text-align:center;max-width:550px;
+            animation:bounceIn 1.2s ease;position:relative;z-index:2;
+        }
+        @keyframes bounceIn{
+            0%{opacity:0;transform:scale(0.5);}
+            50%{transform:scale(1.05);}
+            100%{opacity:1;transform:scale(1);}
+        }
+        h1{color:#667eea;font-size:3em;margin-bottom:30px;}
+        .message{font-size:1.5em;color:#555;line-height:1.6;margin-bottom:40px;}
+        .gif{width:220px;height:220px;border-radius:25px;margin:30px 0;box-shadow:0 20px 40px rgba(0,0,0,0.2);}
+        button{
+            background:linear-gradient(45deg,#667eea,#764ba2);color:white;border:none;
+            padding:20px 60px;font-size:1.4em;border-radius:50px;cursor:pointer;
+            transition:all 0.3s ease;box-shadow:0 15px 30px rgba(102,126,234,0.4);
+        }
+        button:hover{transform:translateY(-8px);box-shadow:0 25px 50px rgba(102,126,234,0.5);}
+    </style>
+</head>
+<body>
+    <div class="hearts-float" id="hearts"></div>
+    <div class="container">
+        <img src="https://media.giphy.com/media/l0MYCYePr7fhy3zN2/giphy.gif" alt="Thank You" class="gif">
+        <h1 id="nameDisplay">Loading...</h1>
+        <div class="message">
+            <span style="color:#667eea;font-size:1.8em;">THANK YOU</span> 🙏💖<br><br>
+            For coming into my life and making it <strong>PERFECT</strong>! 
+            Every moment with you feels like a beautiful dream! 
+            I'm the luckiest person alive! 🌟
+        </div>
+        <button onclick="nextPage()">Final Page → 💍</button>
+    </div>
+
+    <script>
+        const name=localStorage.getItem('crushName')||'Sweetheart';
+        document.getElementById('nameDisplay').textContent=name;
+        
+        // Floating hearts
+        const heartsContainer=document.getElementById('hearts');
+        setInterval(()=>{
+            const heart=document.createElement('div');
+            heart.className='heart-float';
+            heart.innerHTML=['💖','💕','💗','💝','🌸','💖'][Math.floor(Math.random()*6)];
+            heart.style.left=Math.random()*100+'%';
+            heart.style.animationDuration=(Math.random()*3+4)+'s';
+            heartsContainer.appendChild(heart);
+            setTimeout(()=>heart.remove(),7000);
+        },400);
+        
+        function nextPage(){window.location.href='page4.html';}
+    </script>
+</body>
+</html>
